@@ -1,0 +1,43 @@
+{
+    "name": "brother/wp-baseline",
+    "description": "Security defaults every Brother Creative site shares, as a must-use plugin.",
+    "type": "wordpress-muplugin",
+    "license": "proprietary",
+    "require": {
+        "php": ">=8.2",
+        "composer/installers": "^2.0"
+    },
+    "require-dev": {
+        "wp-coding-standards/wpcs": "^3.1",
+        "phpcompatibility/phpcompatibility-wp": "^2.1",
+        "dealerdirect/phpcodesniffer-composer-installer": "^1.0",
+        "phpstan/phpstan": "^2.1",
+        "szepeviktor/phpstan-wordpress": "^2.0",
+        "phpstan/extension-installer": "^1.4",
+        "phpunit/phpunit": "^11.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Brother\\Baseline\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Brother\\Baseline\\Tests\\": "tests/"
+        }
+    },
+    "config": {
+        "allow-plugins": {
+            "composer/installers": true,
+            "dealerdirect/phpcodesniffer-composer-installer": true,
+            "phpstan/extension-installer": true
+        },
+        "sort-packages": true
+    },
+    "scripts": {
+        "lint": "phpcs",
+        "analyse": "phpstan analyse",
+        "test": "phpunit",
+        "check": ["@lint", "@analyse", "@test"]
+    }
+}

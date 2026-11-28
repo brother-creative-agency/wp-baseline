@@ -1,0 +1,7 @@
+parameters:
+    level: max
+    paths:
+        - plugin.php
+        - src
+    scanDirectories:
+        - stubs
