@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.1 (2026-12-09)
+
+- Fixed: undo files get an unguessable name and owner-only permissions, and
+  their folder gets deny-all `index.php` and `.htaccess`, for hosts that
+  might serve it.
+
 ## 0.2.0 (2026-12-09)
 
 - Added: the maintenance task runner, `wp <project> maintenance list | run |

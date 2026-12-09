@@ -149,6 +149,18 @@ final class Command {
 		};
 	}
 
+	private static function guard_folder( string $dir ): void {
+		$guards = array(
+			'index.php' => "<?php\n// Silence is golden.\n",
+			'.htaccess' => "Require all denied\n",
+		);
+		foreach ( $guards as $guard => $contents ) {
+			if ( ! file_exists( "{$dir}/{$guard}" ) ) {
+				file_put_contents( "{$dir}/{$guard}", $contents ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- private folder, CLI only.
+			}
+		}
+	}
+
 	private static function text( mixed $value ): string {
 		return is_string( $value ) ? $value : '';
 	}
@@ -215,10 +227,16 @@ final class Command {
 		if ( ! is_dir( $dir ) && ! wp_mkdir_p( $dir ) ) {
 			WP_CLI::error( sprintf( 'Cannot create %s for the undo file.', $dir ) );
 		}
-		$file = sprintf( '%s/maintenance-%s-%s.json', untrailingslashit( $dir ), $name, gmdate( 'Ymd-His' ) );
+		$dir = untrailingslashit( $dir );
+		self::guard_folder( $dir );
+
+		// Undo files hold old content and meta. WP Engine never serves _wpeprivate, but other
+		// hosts might serve this folder, so the name can't be guessed and only the owner reads it.
+		$file = sprintf( '%s/maintenance-%s-%s-%s.json', $dir, $name, gmdate( 'Ymd-His' ), wp_generate_password( 12, false ) );
 		if ( false === file_put_contents( $file, (string) wp_json_encode( $undo, JSON_PRETTY_PRINT ) ) ) { // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- private folder, CLI only.
 			WP_CLI::error( sprintf( 'Cannot write the undo file %s.', $file ) );
 		}
+		chmod( $file, 0600 ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_chmod -- private folder, CLI only.
 		return $file;
 	}
 }

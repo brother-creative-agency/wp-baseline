@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Brother Baseline
  * Description: Defaults every Brother Creative site shares: security modules and the maintenance task runner.
- * Version: 0.2.0
+ * Version: 0.2.1
  * Author: Brother Creative Agency
  * License: GPL-2.0-or-later
  * Requires PHP: 8.2

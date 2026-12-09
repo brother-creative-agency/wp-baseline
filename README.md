@@ -76,7 +76,8 @@ wp acme maintenance undo 2026-12-09-seed-about-page
   returns true from `allows_http()`. Projects can turn more off on the
   `brother_baseline_maintenance_started` action.
 - What each write replaced goes to an undo file,
-  `_wpeprivate/undo/maintenance-<task>-<time>.json` (the
+  `_wpeprivate/undo/maintenance-<task>-<time>-<random>.json`, readable by its
+  owner only, in a folder with deny-all `index.php` and `.htaccess` (the
   `brother_baseline_private_dir` filter moves it). `ddev prune` deletes it
   after two weeks.
 - A run is recorded in the `brother_baseline_maintenance_runs` option, so a
