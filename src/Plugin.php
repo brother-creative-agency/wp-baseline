@@ -4,7 +4,6 @@ namespace Brother\Baseline;
 
 use Brother\Baseline\Modules\CodeEditingLocked;
 use Brother\Baseline\Modules\PasswordPolicy;
-use Brother\Baseline\Modules\TwoFactorRequired;
 use Brother\Baseline\Modules\UserEnumerationBlocked;
 use Brother\Baseline\Modules\XmlRpcOff;
 
@@ -16,7 +15,6 @@ final class Plugin {
 	public function modules(): array {
 		return array(
 			new PasswordPolicy( new PwnedPasswords() ),
-			new TwoFactorRequired(),
 			new XmlRpcOff(),
 			new UserEnumerationBlocked(),
 			new CodeEditingLocked(),

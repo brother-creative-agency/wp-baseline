@@ -3,5 +3,3 @@ parameters:
     paths:
         - plugin.php
         - src
-    scanDirectories:
-        - stubs
