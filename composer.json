@@ -2,19 +2,20 @@
     "name": "brother/wp-baseline",
     "description": "Security defaults every Brother Creative site shares, as a must-use plugin.",
     "type": "wordpress-muplugin",
-    "license": "proprietary",
+    "license": "GPL-2.0-or-later",
     "require": {
         "php": ">=8.2",
         "composer/installers": "^2.0"
     },
     "require-dev": {
-        "wp-coding-standards/wpcs": "^3.1",
-        "phpcompatibility/phpcompatibility-wp": "^2.1",
         "dealerdirect/phpcodesniffer-composer-installer": "^1.0",
-        "phpstan/phpstan": "^2.1",
-        "szepeviktor/phpstan-wordpress": "^2.0",
+        "php-stubs/wp-cli-stubs": "^2.12",
+        "phpcompatibility/phpcompatibility-wp": "^2.1",
         "phpstan/extension-installer": "^1.4",
-        "phpunit/phpunit": "^11.0"
+        "phpstan/phpstan": "^2.1",
+        "phpunit/phpunit": "^11.0",
+        "szepeviktor/phpstan-wordpress": "^2.0",
+        "wp-coding-standards/wpcs": "^3.1"
     },
     "autoload": {
         "psr-4": {

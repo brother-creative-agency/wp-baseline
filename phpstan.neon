@@ -3,3 +3,5 @@ parameters:
     paths:
         - plugin.php
         - src
+    scanFiles:
+        - vendor/php-stubs/wp-cli-stubs/wp-cli-stubs.php
