@@ -10,8 +10,6 @@
  * @package Brother\Baseline
  */
 
-declare(strict_types=1);
-
 namespace Brother\Baseline;
 
 if ( ! defined( 'ABSPATH' ) ) {
